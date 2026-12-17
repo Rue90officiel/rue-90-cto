@@ -48,6 +48,7 @@ function ProductDetail({ product }: { product: Product }) {
   const [size, setSize] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [view, setView] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(product.colors?.[0]?.id ?? "");
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
 
@@ -63,6 +64,7 @@ function ProductDetail({ product }: { product: Product }) {
 
   const related = relatedProducts(product, 4);
   const photos = product.images ?? [];
+  const colorOptions = product.colors ?? [];
   const views = photos.length > 0 ? photos.map((_, i) => i) : [0, 1, 2, 3];
 
   return (
@@ -111,12 +113,16 @@ function ProductDetail({ product }: { product: Product }) {
               <ProductBadge badge={product.badge} />
             </div>
           </div>
-          <div className="mt-2 grid grid-cols-4 gap-2">
+          <div className="mt-2 grid grid-cols-3 gap-2" aria-label={t("product.gallery")}>
             {views.map((index) => (
               <button
                 key={index}
                 type="button"
-                onClick={() => setView(index)}
+                onClick={() => {
+                  setView(index);
+                  const matchingColor = colorOptions.find((color) => color.image === photos[index]);
+                  if (matchingColor) setSelectedColor(matchingColor.id);
+                }}
                 aria-label={`${t("product.galleryView")} ${index + 1}`}
                 aria-pressed={view === index}
                 className={`border transition-colors ${
@@ -156,6 +162,42 @@ function ProductDetail({ product }: { product: Product }) {
               {t("common.cad")} · {t("product.stock")}
             </span>
           </div>
+
+          {colorOptions.length > 0 && (
+            <div className="mt-5">
+              <p className="label">{t("product.color")}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {colorOptions.map((color) => {
+                  const isSelected = selectedColor === color.id;
+                  return (
+                    <button
+                      key={color.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedColor(color.id);
+                        const nextView = photos.indexOf(color.image);
+                        if (nextView >= 0) setView(nextView);
+                      }}
+                      aria-label={lang === "fr" ? color.labelFr : color.labelEn}
+                      aria-pressed={isSelected}
+                      className={`flex items-center gap-2 border px-2.5 py-2 text-[11px] transition-colors ${
+                        isSelected
+                          ? "border-white bg-white text-black"
+                          : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className="h-4 w-4 rounded-full border border-black/20"
+                        style={{ backgroundColor: color.swatch }}
+                      />
+                      {lang === "fr" ? color.labelFr : color.labelEn}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Tailles */}
           {sizes.length > 0 && (

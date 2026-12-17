@@ -55,6 +55,14 @@ export interface Spec {
   ev: string;
 }
 
+export interface ProductColor {
+  id: string;
+  labelFr: string;
+  labelEn: string;
+  swatch: string;
+  image: string;
+}
+
 export interface Product {
   id: string;
   category: CategoryId;
@@ -68,6 +76,7 @@ export interface Product {
   art: ArtKind;
   /** Photos réelles (chemins publics). La première est l'image principale. */
   images?: string[];
+  colors?: ProductColor[];
   sizeSet?: SizeSet;
   customizable?: boolean;
   shortFr: string;
@@ -272,6 +281,40 @@ export const products: Product[] = [
       s("matiere", "Synthétique souple", "Flexible synthetic"),
       s("tailles", "Pointures 33 à 38", "Sizes 33 to 38"),
       s("terrain", "Terrain sec et synthétique", "Dry and artificial surface"),
+    ],
+  },
+
+  {
+    id: "adidas-f50",
+    category: "chaussures",
+    name: "Adidas F50",
+    nameEn: "Adidas F50",
+    price: 27999,
+    rating: 4.9,
+    reviews: 38,
+    badge: "nouveau",
+    bestseller: true,
+    art: "boot",
+    images: [
+      "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.38.59.png",
+      "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.38.52.png",
+      "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.25.52.png",
+    ],
+    colors: [
+      { id: "rose-saumon", labelFr: "Rose saumon", labelEn: "Salmon pink", swatch: "#f28b8b", image: "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.38.59.png" },
+      { id: "blanc-vert", labelFr: "Blanc / vert", labelEn: "White / green", swatch: "#b9d942", image: "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.38.52.png" },
+      { id: "rose-bleu", labelFr: "Rose / bleu", labelEn: "Pink / blue", swatch: "#e74f79", image: "/img/produits/adidas-f50/Capture_d’écran,_le_2026-11-16_à_18.25.52.png" },
+    ],
+    sizeSet: "chaussures",
+    shortFr: "La chaussure de vitesse Adidas pensée pour les accélérations franches.",
+    shortEn: "The Adidas speed boot built for explosive acceleration.",
+    longFr: "L’Adidas F50 associe une empeigne légère à une semelle pensée pour les changements de rythme. Choisissez votre coloris et explorez les différentes photos du modèle avant de sélectionner votre pointure.",
+    longEn: "The Adidas F50 pairs a lightweight upper with a sole built for quick changes of pace. Choose your colour and explore the product photos before selecting your size.",
+    specs: [
+      s("matiere", "Empeigne synthétique légère", "Lightweight synthetic upper"),
+      s("terrain", "Gazon naturel et synthétique", "Natural and artificial grass"),
+      s("poids", "190 g (pointure 42)", "190 g (size 42)"),
+      s("couleur", "Rose saumon, blanc / vert, rose / bleu", "Salmon pink, white / green, pink / blue"),
     ],
   },
 

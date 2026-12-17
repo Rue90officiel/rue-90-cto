@@ -6,6 +6,7 @@ import {
   categoryCount,
   customizableJersey,
   formatPrice,
+  getProduct,
   productCount,
   type ArtKind,
   type CategoryId,
@@ -238,6 +239,101 @@ function BestSellers() {
   );
 }
 
+function F50Feature() {
+  const { lang, t } = useI18n();
+  const product = getProduct("adidas-f50");
+  const [selectedImage, setSelectedImage] = useState(product?.images?.[0] ?? "");
+
+  if (!product || !product.images) return null;
+
+  const colorOptions = product.colors ?? [];
+  const activeImage = selectedImage || product.images[0];
+
+  return (
+    <section className="border-y border-white/14 bg-[#070707]">
+      <div className="container-x grid gap-8 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+        <div>
+          <div className="border border-white/14 bg-white">
+            <ProductArt
+              kind={product.art}
+              image={activeImage}
+              className="aspect-square w-full"
+            />
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2" aria-label={t("home.f50Gallery")}>
+            {product.images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                aria-label={`${t("product.galleryView")} ${index + 1}`}
+                aria-pressed={activeImage === image}
+                className={`border transition-colors ${
+                  activeImage === image
+                    ? "border-white"
+                    : "border-white/14 hover:border-white/50"
+                }`}
+              >
+                <ProductArt
+                  kind={product.art}
+                  image={image}
+                  className="aspect-square w-full"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="label">{t("home.f50Eyebrow")}</p>
+          <h2 className="display mt-3 text-4xl md:text-5xl">{product.name}</h2>
+          <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-white/60">
+            {lang === "fr" ? product.longFr : product.longEn}
+          </p>
+          <div className="mt-6 flex items-baseline gap-3">
+            <span className="text-2xl font-bold">{formatPrice(product.price)}</span>
+            <span className="text-[10px] uppercase tracking-[0.16em] text-white/40">
+              {t("common.cad")}
+            </span>
+          </div>
+
+          <div className="mt-7">
+            <p className="label">{t("home.f50Colors")}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {colorOptions.map((color) => (
+                <button
+                  key={color.id}
+                  type="button"
+                  onClick={() => setSelectedImage(color.image)}
+                  aria-label={lang === "fr" ? color.labelFr : color.labelEn}
+                  aria-pressed={activeImage === color.image}
+                  className={`flex items-center gap-2 border px-2.5 py-2 text-[11px] transition-colors ${
+                    activeImage === color.image
+                      ? "border-white bg-white text-black"
+                      : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className="h-4 w-4 rounded-full border border-black/20"
+                    style={{ backgroundColor: color.swatch }}
+                  />
+                  {lang === "fr" ? color.labelFr : color.labelEn}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <Link to="/produit/$id" params={{ id: product.id }} className="btn btn-primary mt-8">
+            {t("home.f50Cta")}
+            <ArrowRight width={14} height={14} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function JerseyPromo() {
   const { t } = useI18n();
   const jersey = customizableJersey();
@@ -362,6 +458,7 @@ function HomePage() {
       <Hero />
       <CategoryGrid />
       <BestSellers />
+      <F50Feature />
       <JerseyPromo />
       <Services />
     </>
